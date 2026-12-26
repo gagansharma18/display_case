@@ -1,8 +1,8 @@
 # Display Case — Cooler Master Build (PC #2)
 
-Planning & handoff specification for creating a second top-mount OpenSCAD file (e.g., `case_coolermaster.scad`) for the **same 4.3" portrait LCD (`67 × 105 × 10 mm`)**, adapted to fit a **Cooler Master** tower CPU cooler on a second PC.
+Planning and reference for [`case_coolermaster.scad`](case_coolermaster.scad) (`v1`), a second top-mount OpenSCAD build for the **same 4.3" portrait LCD (`67 × 105 × 10 mm`)**, adapted to fit a **Cooler Master** tower CPU cooler on a second PC.
 
-> **Do not break PC #1 ([`case.scad`](case.scad))**: Keep [`case.scad`](case.scad) (`v6`, ANT Esports `50 × 120/118 mm` cooler) and its `case_v1.scad`–`case_v5.scad` history untouched. Create a separate file (e.g., `case_coolermaster.scad`) and follow the same `v1`, `v2`, ... versioning convention when iterating on it.
+> **Do not break PC #1 ([`case.scad`](case.scad))**: [`case.scad`](case.scad) (`v6`, ANT Esports `50 × 120/118 mm` cooler) and its `case_v1.scad`–`case_v5.scad` history remain untouched. Iterate on the Cooler Master build in [`case_coolermaster.scad`](case_coolermaster.scad) using `case_coolermaster_v1.scad`, `case_coolermaster_v2.scad`, etc. before each edit.
 
 ---
 

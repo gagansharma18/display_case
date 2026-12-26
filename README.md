@@ -50,13 +50,29 @@ Because the LCD's active pixels sit closer to the left edge (`-X`) and have a wi
 
 ---
 
+## How to Use (OpenSCAD → STL)
+
+1. **Install OpenSCAD**: Download and install it from [openscad.org/downloads.html](https://openscad.org/downloads.html) (macOS, Windows, Linux).
+2. **Open [`case.scad`](case.scad)** in OpenSCAD.
+3. **Open the Customizer** (*Window → uncheck Hide Customizer* if not visible) to tweak any dimensions or choose `view_mode`:
+   - `"print_layout"` *(default)*: places `base_mount()` and flipped `top_frame()` side-by-side flat on the build plate.
+   - `"base_only"` / `"frame_only"`: isolate each piece to export separate STLs.
+   - `"exploded"` / `"assembly"`: preview fit; enable `show_mockup = true` to show the translucent heatsink, 120 mm fan, 12 copper heatpipe tips, and LCD + active area.
+4. **Preview**: Press **`F5`** (*Design → Preview*) for a fast interactive view.
+5. **Render**: Press **`F6`** (*Design → Render*) and wait for the CSG mesh to finish rendering (required before exporting).
+6. **Export STL**: Press **`F7`** (*File → Export → Export as STL...*) to save the rendered `.stl` file for your slicer (Bambu Studio, OrcaSlicer, PrusaSlicer, Cura).
+
+### Optional CLI Export
+If `openscad` is on your `PATH`, you can export both parts directly from the terminal:
+```sh
+openscad -o base_mount.stl -D 'view_mode="base_only"' case.scad
+openscad -o top_frame.stl  -D 'view_mode="frame_only"' case.scad
+```
+
 ## Printing & Assembly
-Set `view_mode` in OpenSCAD Customizer:
-- `"print_layout"` *(default)*: places `base_mount()` and flipped `top_frame()` side-by-side flat on the build plate.
-  - `top_frame()` prints face-down with **zero supports**.
-  - `base_mount()` needs **build-plate-only supports** under the open `z = 18.0 mm` underside between the `-Y` and `+Y` legs.
-- `"exploded"` / `"assembly"`: preview stacked assembly; set `show_mockup = true` to show translucent heatsink, 120 mm fan, 12 copper heatpipe tips, and LCD + active area.
-- `"base_only"` / `"frame_only"`: export individual STLs.
+- **`top_frame()`**: prints face-down (`print_layout` / `frame_only`) with **zero supports**.
+- **`base_mount()`**: enable **build-plate-only supports** under the open `z = 18.0 mm` underside between the `-Y` and `+Y` legs.
+- **Assembly order**: snap `base_mount()` onto the CPU cooler fins, drop the 4.3" LCD in from the top (routing wires out any side vent), then press `top_frame()` down over the stepped perimeter collar.
 
 ---
 
